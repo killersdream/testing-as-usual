@@ -51,9 +51,9 @@
     { text: "شو رأيك؟",
       choices: ["اه", "لا"],
       runaway: 1 },   // position of the button that escapes (0 = first, 1 = second)
-    { text: "What does HTML stand for?",
-      choices: ["HyperText Markup Language", "High Tech Modern Language", "Home Tool Markup Language"] },
-    { text: "Which language styles a web page?",
+    { text: "متأكدة",
+      choices: ["اه","لا","اه بس اختها"] },
+    { text: "شو بتختاري؟",
       choices: ["Python", "CSS", "SQL"] },
     { text: "Which language makes a page interactive?",
       choices: ["JavaScript", "HTML", "Markdown"] }
@@ -68,7 +68,7 @@
 
   function showQuestion() {
     const q = questions[current];
-    progress.textContent = `Question ${current + 1} of ${questions.length}`;
+    progress.textContent = `السؤال ${current + 1} من ${questions.length}`;
     question.textContent = q.text;
     choices.innerHTML = "";
 
@@ -137,7 +137,7 @@
     } else {
       runner = null;
       progress.textContent = "";
-      question.textContent = "🎉 You finished!";
+      question.textContent = "خلصتي!!!!!!";
       choices.innerHTML = "";
     }
   }
