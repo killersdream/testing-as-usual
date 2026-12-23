@@ -53,6 +53,14 @@
     font-size: 32px;
     background: white;
   }
+  input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
 </style>
 </head>
 <body>
@@ -107,8 +115,22 @@
 
      { text: "وينتا كانت الارك؟؟",
       choices: ["8", "11", "9:30", "10"],
-      unclickable: [1, 2, 3] }
-  
+      unclickable: [1, 2, 3] },
+
+    { text: "خلصناا!!!",
+      choices: ["..."],
+      },
+
+    { text: "خلصنا",
+      choices: ["..."],
+      },
+
+    { text: "خلصنا؟",
+      choices: ["..."],
+      },
+
+    { text: "انبسطتي باللعبة؟ اكتبي جوابك",
+      answer: ["raji", "راجي"] }   // every answer that counts as correct
   ];
 
   let current = 0;
@@ -123,6 +145,11 @@
     question.textContent = q.text;
     choices.innerHTML = "";
     runners = [];
+
+    if (q.answer) {
+      showTypingQuestion(q);
+      return;
+    }
 
     q.choices.forEach((choice, index) => {
       const button = document.createElement("button");
@@ -148,6 +175,38 @@
         button.onclick = nextQuestion;
       }
     });
+  }
+
+  // A question answered with the keyboard
+  function showTypingQuestion(q) {
+    const box = document.createElement("div");
+    const input = document.createElement("input");
+    const send = document.createElement("button");
+    const error = document.createElement("p");
+
+    input.autocomplete = "off";
+    send.type = "button";
+    send.textContent = "إرسال";
+    error.style.color = "#c00";
+    box.append(input, send, error);
+    choices.appendChild(box);
+    input.focus();
+
+    input.oninput = () => error.textContent = "";
+
+    function checkAnswer() {
+      const typed = input.value.trim().toLowerCase();
+      if (q.answer.some(a => a.toLowerCase() === typed)) {
+        nextQuestion();
+      } else {
+        error.textContent = "الجواب غلط، جربي كمان مرة";
+      }
+    }
+
+    send.onclick = checkAnswer;
+    input.onkeydown = event => {
+      if (event.key === "Enter") checkAnswer();
+    };
   }
 
   // Run away when the pointer gets close
