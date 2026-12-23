@@ -144,6 +144,17 @@
   }
 
   showQuestion();
+  function showStart() {
+    progress.textContent = "";
+    question.textContent = "اذا فاتحة من التلفون, انا بفضل تفتحيه من اللابتوب لتجربة أحلى (و برضو أريح لعينيكي)";
+
+    const start = document.createElement("button");
+    start.textContent = "!ماشي";
+    start.onclick = showQuestion;
+    choices.appendChild(start);
+  }
+
+  showStart();
 </script>
 
 </body>
