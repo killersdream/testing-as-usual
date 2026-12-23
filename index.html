@@ -129,7 +129,15 @@
       choices: ["..."],
       },
 
-    { text: "انبسطتي باللعبة؟ اكتبي جوابك",
+    { text: "اه صحيح...",
+      choices: ["؟"],
+      },
+
+    { text: "لسا ما جاوبتيني عالحزيرة",
+      choices: ["صح"],
+      },
+
+    { text: "مين أنا؟ (عربي أو انجليزي بتفرقش)",
       answer: ["raji", "راجي"] }   // every answer that counts as correct
   ];
 
@@ -186,7 +194,7 @@
 
     input.autocomplete = "off";
     send.type = "button";
-    send.textContent = "إرسال";
+    send.textContent = "عرفتك!";
     error.style.color = "#c00";
     box.append(input, send, error);
     choices.appendChild(box);
@@ -199,7 +207,7 @@
       if (q.answer.some(a => a.toLowerCase() === typed)) {
         nextQuestion();
       } else {
-        error.textContent = "الجواب غلط، جربي كمان مرة";
+        error.textContent = "جربي كمان مرة";
       }
     }
 
@@ -254,11 +262,11 @@
       showQuestion();
     } else {
       runners = [];
-      question.textContent = "خلصتي!!!!!! بس في إشي مخبّى…";
+      question.textContent = "بس ضايل سؤال واحد...";
       choices.innerHTML = "";
 
       const light = document.createElement("button");
-      light.textContent = "ولّعي الضو 🔦";
+      light.textContent = "شو هو؟";
       light.onclick = startHunt;
       choices.appendChild(light);
     }
@@ -298,7 +306,7 @@
       document.body.style.touchAction = "";
       dark.remove();
       envelope.remove();
-      question.textContent = "كارين...";
+      question.textContent = "آخر سؤال؟";
       const message = document.createElement("p");
       message.style.whiteSpace = "pre-line";   // keeps your line breaks
       message.textContent = secretMessage;
