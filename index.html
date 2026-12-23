@@ -216,7 +216,7 @@
 
     const envelope = document.createElement("button");
     envelope.id = "envelope";
-    envelope.textContent = "💌";
+    envelope.textContent = "???";
 
     // Hide the envelope near the top or bottom, away from the card
     const fromEdge = 20 + Math.random() * 60 + "px";
@@ -239,7 +239,7 @@
       document.body.style.touchAction = "";
       dark.remove();
       envelope.remove();
-      question.textContent = "لقيتيها! 💌";
+      question.textContent = "كارين...";
       const message = document.createElement("p");
       message.style.whiteSpace = "pre-line";   // keeps your line breaks
       message.textContent = secretMessage;
@@ -250,10 +250,10 @@
   }
 
   function showStart() {
-    question.textContent = "اذا فاتحة من التلفون, انا بفضل تفتحيه من اللابتوب لتجربة أحلى (و برضو أريح لعينيكي)";
+    question.textContent = "إذا فاتحة من التلفون, أنا بفضل تفتحيه من اللابتوب لتجربة أحلى (و برضو أريح لعينيكي)";
 
     const start = document.createElement("button");
-    start.textContent = "!!ماشي";
+    start.textContent = "ماشي!!";
     start.onclick = showQuestion;
     choices.appendChild(start);
   }
