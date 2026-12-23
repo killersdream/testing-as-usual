@@ -48,23 +48,38 @@
 <script>
   // Change these to your own questions
   const questions = [
-    { text: "شو اسمي؟",
-      choices: ["الياس","راجي", "كارين"],
-      runaway: [0,2] },   // position of the button that escapes (0 = first, 1 = second)
-    { text: "متأكدة؟؟",
-      choices: ["اه","أكييد","لا"],
-      vanish: [0],          // disappears when clicked
-      unclickable: [2] },   // only shakes
-    { text: "شو بتختاري؟",
-      choices: ["ثالث", "ثاني", "اول"] },
+    { text: "بدي احزرك حزيرة عن واحد بتعرفيه",
+      choices: ["اوكيي"],
+       },   // position of the button that escapes (0 = first, 1 = second)
+    { text: "جاهزة؟؟",
+      choices: ["ااه","أكييد","لا"],
+      vanish: [2] },  
+    { text: "شو رقمي الجامعي؟",
+      choices: ["1230905", "1231111", "1230509"],
+      runaway: [0,2],
+    },
     
-    { text: "Which language makes a page interactive?",
-      choices: ["JavaScript", "HTML", "Markdown"],
-      vanish: [1, 2] }
+    { text: "ممتاز! طب من وين أنا؟",
+      choices: ["بيت لحم", "رام الله", "نابلس"],
+      vanish: [1, 2] },
+    
+    { text: "من اي بلدة؟",
+      choices: ["بيت جالا", "بيت ساحور", "جفنا"],
+      vanish: [0],
+      unclickable: [2] },
+
+    { text: "شو تخصصي؟",
+      choices: ["هندسة كهرباء", "علم حاسوب", "هندسة حاسوب"],
+      vanish: [0,1] },
+    
+    { text: "في وحدة من هدول المواد أنا منزلها هالفصل. أني وحدة بينهم؟؟",
+      choices: ["Network Lab", "Crypto", "Real Time", "Softwware"],
+      vanish: [1, 2, 3] },
+  
   ];
 
   let current = 0;
-  let runner = null;   // the button that runs away
+  let runners = [];   // the buttons that run away
 
   const question = document.getElementById("question");
   const choices = document.getElementById("choices");
@@ -72,19 +87,21 @@
   function showQuestion() {
     const q = questions[current];
 
-    runner = null;
+    question.textContent = q.text;
+    choices.innerHTML = "";
+    runners = [];
 
     q.choices.forEach((choice, index) => {
       const button = document.createElement("button");
       button.textContent = choice;
       choices.appendChild(button);
 
-      if (index === q.runaway) {
-        runner = button;
+      if (q.runaway?.includes(index)) {
+        runners.push(button);
         button.tabIndex = -1;   // can't be reached with the Tab key
         button.addEventListener("pointerdown", e => {   // for touch screens
           e.preventDefault();
-          flee(e.clientX, e.clientY);
+          flee(button, e.clientX, e.clientY);
         });
       } else if (q.vanish?.includes(index)) {
         button.onclick = () => button.style.visibility = "hidden";
@@ -102,14 +119,15 @@
 
   // Run away when the pointer gets close
   document.addEventListener("pointermove", e => {
-    if (!runner) return;
-    const r = runner.getBoundingClientRect();
-    const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
-    const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
-    if (Math.hypot(dx, dy) < 70) flee(e.clientX, e.clientY);
+    runners.forEach(runner => {
+      const r = runner.getBoundingClientRect();
+      const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+      const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+      if (Math.hypot(dx, dy) < 70) flee(runner, e.clientX, e.clientY);
+    });
   });
 
-  function flee(mouseX, mouseY) {
+  function flee(runner, mouseX, mouseY) {
     // The first time, lift the button out of the card
     if (runner.style.position !== "fixed") {
       const r = runner.getBoundingClientRect();
@@ -143,19 +161,17 @@
     if (current < questions.length) {
       showQuestion();
     } else {
-      runner = null;
-      progress.textContent = "";
+      runners = [];
       question.textContent = "خلصتي!!!!!!";
       choices.innerHTML = "";
     }
   }
 
   function showStart() {
-    progress.textContent = "";
     question.textContent = "اذا فاتحة من التلفون, انا بفضل تفتحيه من اللابتوب لتجربة أحلى (و برضو أريح لعينيكي)";
 
     const start = document.createElement("button");
-    start.textContent = "!ماشي";
+    start.textContent = "!!ماشي";
     start.onclick = showQuestion;
     choices.appendChild(start);
   }
