@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Quiz</title>
+<title>???</title>
 <style>
   body {
     font-family: system-ui, sans-serif;
@@ -31,7 +31,7 @@
     font-size: 16px;
     border: 1px solid #ccc;
     border-radius: 8px;
-    background: white;
+    background: red;
     cursor: pointer;
   }
   button:hover { background: #e8efff; }
@@ -52,7 +52,7 @@
       choices: ["اه", "لا"],
       runaway: 1 },   // position of the button that escapes (0 = first, 1 = second)
     { text: "متأكدة",
-      choices: ["اه","لا","اه بس اختها"] },
+      choices: ["اه","أكييد","لا"] },
     { text: "شو بتختاري؟",
       choices: ["Python", "CSS", "SQL"] },
     { text: "Which language makes a page interactive?",
@@ -68,7 +68,7 @@
 
   function showQuestion() {
     const q = questions[current];
-    progress.textContent = `السؤال ${current + 1} من ${questions.length}`;
+    progress.textContent = `سؤال ${current + 1} من ${questions.length}`;
     question.textContent = q.text;
     choices.innerHTML = "";
 
