@@ -41,7 +41,6 @@
 <body>
 
 <div class="card">
-  <p id="progress"></p>
   <h2 id="question"></h2>
   <div id="choices"></div>
 </div>
@@ -49,29 +48,29 @@
 <script>
   // Change these to your own questions
   const questions = [
-    { text: "شو رأيك؟",
-      choices: ["اه", "لا"],
-      runaway: 1 },   // position of the button that escapes (0 = first, 1 = second)
-    { text: "متأكدة",
-      choices: ["اه","أكييد","لا"] },
+    { text: "شو اسمي؟",
+      choices: ["الياس","راجي", "كارين"],
+      runaway: [0,2] },   // position of the button that escapes (0 = first, 1 = second)
+    { text: "متأكدة؟؟",
+      choices: ["اه","أكييد","لا"],
+      vanish: [0],          // disappears when clicked
+      unclickable: [2] },   // only shakes
     { text: "شو بتختاري؟",
-      choices: ["Python", "CSS", "SQL"] },
+      choices: ["ثالث", "ثاني", "اول"] },
+    
     { text: "Which language makes a page interactive?",
-      choices: ["JavaScript", "HTML", "Markdown"] }
+      choices: ["JavaScript", "HTML", "Markdown"],
+      vanish: [1, 2] }
   ];
 
   let current = 0;
   let runner = null;   // the button that runs away
 
-  const progress = document.getElementById("progress");
   const question = document.getElementById("question");
   const choices = document.getElementById("choices");
 
   function showQuestion() {
     const q = questions[current];
-    progress.textContent = `سؤال ${current + 1} من ${questions.length}`;
-    question.textContent = q.text;
-    choices.innerHTML = "";
 
     runner = null;
 
@@ -87,6 +86,14 @@
           e.preventDefault();
           flee(e.clientX, e.clientY);
         });
+      } else if (q.vanish?.includes(index)) {
+        button.onclick = () => button.style.visibility = "hidden";
+      } else if (q.unclickable?.includes(index)) {
+        button.style.cursor = "not-allowed";
+        button.onclick = () => button.animate(
+          [{ translate: "0" }, { translate: "-10px" }, { translate: "10px" }, { translate: "0" }],
+          { duration: 250 }
+        );
       } else {
         button.onclick = nextQuestion;
       }
@@ -143,7 +150,6 @@
     }
   }
 
-  showQuestion();
   function showStart() {
     progress.textContent = "";
     question.textContent = "اذا فاتحة من التلفون, انا بفضل تفتحيه من اللابتوب لتجربة أحلى (و برضو أريح لعينيكي)";
