@@ -36,6 +36,23 @@
     cursor: pointer;
   }
   button:hover { background: #e8efff; }
+  #dark {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;   /* clicks pass through to the envelope */
+    background: radial-gradient(circle 90px at var(--x, 50%) var(--y, 50%),
+                transparent 0, transparent 60%, black 100%);
+  }
+  #envelope {
+    position: fixed;
+    z-index: 5;
+    width: 60px;
+    margin: 0;
+    padding: 6px;
+    font-size: 32px;
+    background: white;
+  }
 </style>
 </head>
 <body>
@@ -76,11 +93,11 @@
       choices: ["Network Lab", "Crypto", "Real Time", "Softwware"],
       vanish: [1, 2, 3] },
 
-    { text: "في مادة مشتركة بينك و بينو. أني وحدة بالزبط؟؟",
+    { text: "في مادة مشتركة بينك و بيني. أني وحدة بالزبط؟؟",
       choices: ["Database", "Ethics", "DSP", "Interface"],
       unclickable: [0, 2, 3] },
 
-    { text: "قربنا نخلص!! أكمن مادة كنتو منزلينها مع بعض الفصل الماضي؟؟",
+    { text: "قربنا نخلص!! أكمن مادة كنا منزلينها مع بعض الفصل الماضي؟؟",
       choices: ["2", "0", "3", "1"],
       vanish: [1, 2, 3] },
 
@@ -178,9 +195,58 @@
       showQuestion();
     } else {
       runners = [];
-      question.textContent = "خلصتي!!!!!!";
+      question.textContent = "خلصتي!!!!!! بس في إشي مخبّى…";
       choices.innerHTML = "";
+
+      const light = document.createElement("button");
+      light.textContent = "ولّعي الضو 🔦";
+      light.onclick = startHunt;
+      choices.appendChild(light);
     }
+  }
+
+  // Write your secret message here (between the two ` marks)
+  const secretMessage = `اكتب رسالتك هون`;
+
+  function startHunt(e) {
+    choices.innerHTML = "";
+
+    const dark = document.createElement("div");
+    dark.id = "dark";
+
+    const envelope = document.createElement("button");
+    envelope.id = "envelope";
+    envelope.textContent = "💌";
+
+    // Hide the envelope near the top or bottom, away from the card
+    const fromEdge = 20 + Math.random() * 60 + "px";
+    envelope.style[Math.random() < 0.5 ? "top" : "bottom"] = fromEdge;
+    envelope.style.left = 5 + Math.random() * 75 + "%";
+
+    // The light follows the mouse or finger
+    function moveLight(event) {
+      dark.style.setProperty("--x", event.clientX + "px");
+      dark.style.setProperty("--y", event.clientY + "px");
+    }
+    moveLight(e);
+    document.addEventListener("pointermove", moveLight);
+    document.addEventListener("pointerdown", moveLight);
+    document.body.style.touchAction = "none";   // stops the phone from scrolling
+
+    envelope.onclick = () => {
+      document.removeEventListener("pointermove", moveLight);
+      document.removeEventListener("pointerdown", moveLight);
+      document.body.style.touchAction = "";
+      dark.remove();
+      envelope.remove();
+      question.textContent = "لقيتيها! 💌";
+      const message = document.createElement("p");
+      message.style.whiteSpace = "pre-line";   // keeps your line breaks
+      message.textContent = secretMessage;
+      choices.appendChild(message);
+    };
+
+    document.body.append(envelope, dark);
   }
 
   function showStart() {
