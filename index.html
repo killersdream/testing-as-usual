@@ -73,8 +73,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
 
 <script>
-  // EMAIL NOTIFICATION SETUP:
-  // Replace these three placeholders with the values from your EmailJS dashboard.
+  
   const EMAILJS_PUBLIC_KEY = "0nU-gxSTXpe0QKO9R";
   const EMAILJS_SERVICE_ID = "service_1tct089";
   const EMAILJS_TEMPLATE_ID = "template_bh7zlw7";
@@ -230,8 +229,7 @@
         input.disabled = true;
         send.disabled = true;
 
-        // Send one email only when the typed answer is correct.
-        // The quiz continues even if the notification service is unavailable.
+      
         void sendCorrectAnswerNotification(q, typed);
         nextQuestion();
       } else {
